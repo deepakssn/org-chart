@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" class="bg-gray-100">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Org Chart</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="container mx-auto p-4">
+
+    <header class="bg-white shadow-md rounded-lg p-6 mb-8">
+        <h1 class="text-3xl font-bold text-gray-800">Edit Org Chart</h1>
+    </header>
+
+    <main class="bg-white shadow-md rounded-lg p-6">
+        <form action="/orgchart/update/{{.ID.Hex}}" method="post" class="space-y-4">
+            <div>
+                <label for="title" class="block text-sm font-medium text-gray-600">Chart Title</label>
+                <input type="text" id="title" name="title" value="{{.Title}}" required class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+            </div>
+            <div>
+                <label for="data" class="block text-sm font-medium text-gray-600">Mermaid.js Data</label>
+                <textarea id="data" name="data" rows="15" required class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">{{.Data}}</textarea>
+            </div>
+            <div>
+                <button type="submit" class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                    Update Chart
+                </button>
+            </div>
+        </form>
+    </main>
+
+</body>
+</html>
